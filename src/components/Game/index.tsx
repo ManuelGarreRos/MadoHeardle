@@ -10,12 +10,13 @@ import * as Styled from "./index.styled";
 
 interface Props {
   guesses: GuessType[];
-  todaysSolution: any;
+  todaysSolution: Song;
   currentTry: number;
   didGuess: boolean;
   setSelectedSong: React.Dispatch<React.SetStateAction<Song | undefined>>;
   skip: () => void;
   guess: () => void;
+  playNewSong: () => void;
 }
 
 export function Game({
@@ -26,6 +27,7 @@ export function Game({
   setSelectedSong,
   skip,
   guess,
+  playNewSong,
 }: Props) {
   if (didGuess || currentTry === 6) {
     return (
@@ -34,6 +36,7 @@ export function Game({
         currentTry={currentTry}
         todaysSolution={todaysSolution}
         guesses={guesses}
+        playNewSong={playNewSong}
       />
     );
   }

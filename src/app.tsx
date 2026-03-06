@@ -7,6 +7,7 @@ import { Song } from "./types/song";
 import { GuessType } from "./types/guess";
 
 import { todaysSolution } from "./helpers";
+import { songs } from "./constants";
 
 import { Header, InfoPopUp, Game, Footer } from "./components";
 
@@ -18,13 +19,17 @@ function App() {
     skipped: false,
     isCorrect: undefined,
   } as GuessType;
+  const createEmptyGuesses = () =>
+    Array.from({ length: 6 }, () => ({ ...initialGuess })) as GuessType[];
 
   const [guesses, setGuesses] = React.useState<GuessType[]>(
-    Array.from({ length: 5 }).fill(initialGuess) as GuessType[]
+    createEmptyGuesses()
   );
   const [currentTry, setCurrentTry] = React.useState<number>(0);
   const [selectedSong, setSelectedSong] = React.useState<Song>();
   const [didGuess, setDidGuess] = React.useState<boolean>(false);
+  const [currentSolution, setCurrentSolution] =
+    React.useState<Song>(todaysSolution);
 
   const firstRun = localStorage.getItem("firstRun") === null;
   let stats = JSON.parse(localStorage.getItem("stats") || "{}");
@@ -43,10 +48,12 @@ function App() {
           didGuess: 0,
         });
       } else {
-        const { currentTry, guesses, didGuess } = stats[stats.length - 1];
+        const { currentTry, guesses, didGuess, solution } =
+          stats[stats.length - 1];
         setCurrentTry(currentTry);
         setGuesses(guesses);
         setDidGuess(didGuess);
+        setCurrentSolution(solution);
       }
     } else {
       // initialize stats
@@ -108,12 +115,11 @@ function App() {
   }, [currentTry]);
 
   const guess = React.useCallback(() => {
-    const isCorrect = selectedSong === todaysSolution;
-
     if (!selectedSong) {
       alert("Choose a song");
       return;
     }
+    const isCorrect = selectedSong.youtubeId === currentSolution.youtubeId;
 
     setGuesses((guesses: GuessType[]) => {
       const newGuesses = [...guesses];
@@ -139,7 +145,27 @@ function App() {
       label: `${selectedSong.artist} - ${selectedSong.name}`,
       value: isCorrect ? 1 : 0,
     });
-  }, [guesses, selectedSong]);
+  }, [currentTry, currentSolution, selectedSong]);
+
+  const playNewSong = React.useCallback(() => {
+    const availableSongs = songs.filter(
+      (song) => song.youtubeId !== currentSolution.youtubeId
+    );
+    const randomIndex = Math.floor(Math.random() * availableSongs.length);
+    const nextSolution = availableSongs[randomIndex] || currentSolution;
+
+    setCurrentSolution(nextSolution);
+    setGuesses(createEmptyGuesses());
+    setCurrentTry(0);
+    setSelectedSong(undefined);
+    setDidGuess(false);
+
+    event({
+      category: "Game",
+      action: "New song",
+      label: `${nextSolution.artist} - ${nextSolution.name}`,
+    });
+  }, [currentSolution]);
 
   return (
     <main>
@@ -149,11 +175,12 @@ function App() {
         <Game
           guesses={guesses}
           didGuess={didGuess}
-          todaysSolution={todaysSolution}
+          todaysSolution={currentSolution}
           currentTry={currentTry}
           setSelectedSong={setSelectedSong}
           skip={skip}
           guess={guess}
+          playNewSong={playNewSong}
         />
       </Styled.Container>
       {/* <Footer /> */}

@@ -28,3 +28,37 @@ It correctly bundles React in production mode and optimizes the build for the be
 
 The build is minified and the filenames include the hashes.\
 Your app is ready to be deployed!
+
+## Playlist Helper Script
+
+You can generate a JSON array compatible with `src/constants/songs.ts` from a YouTube playlist:
+
+```bash
+YOUTUBE_API_KEY=your_api_key yarn playlist:to-songs "https://www.youtube.com/playlist?list=PLAYLIST_ID"
+```
+
+Optional flags:
+- `--out <file>` write JSON to a file
+- `--raw-title` keep full video titles (skip title cleanup)
+
+Example:
+
+```bash
+YOUTUBE_API_KEY=your_api_key yarn playlist:to-songs PL123 --out songs.generated.json
+```
+
+### No-API version with `yt-dlp`
+
+If you prefer not to use the YouTube API:
+
+```bash
+yarn playlist:to-songs:ytdlp "https://www.youtube.com/playlist?list=PLAYLIST_ID"
+```
+
+Optional:
+
+```bash
+yarn playlist:to-songs:ytdlp PL123 --out songs.generated.json
+```
+
+This script maps the video title to both `artist` and `name`.

@@ -14,6 +14,7 @@ interface Props {
   currentTry: number;
   todaysSolution: Song;
   guesses: GuessType[];
+  playNewSong: () => void;
 }
 
 export function Result({
@@ -21,6 +22,7 @@ export function Result({
   todaysSolution,
   guesses,
   currentTry,
+  playNewSong,
 }: Props) {
   const hoursToNextDay = Math.floor(
     (new Date(new Date().setHours(24, 0, 0, 0)).getTime() -
@@ -51,6 +53,7 @@ export function Result({
         <Button onClick={copyResult} variant="green">
           Copy results
         </Button>
+        <Button onClick={playNewSong}>New song</Button>
         <Styled.TimeToNext>
           Remember to come back in {hoursToNextDay}{" "} hours!
         </Styled.TimeToNext>
@@ -65,6 +68,7 @@ export function Result({
           {todaysSolution.name}
         </Styled.SongTitle>
         <YouTube id={todaysSolution.youtubeId} />
+        <Button onClick={playNewSong}>New song</Button>
         <Styled.TimeToNext>
           Try again in {hoursToNextDay}{" "} hours
         </Styled.TimeToNext>

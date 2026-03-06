@@ -26,6 +26,8 @@
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
+    "playlist:to-songs": "node scripts/playlist-to-songs.mjs",
+    "playlist:to-songs:ytdlp": "node scripts/playlist-to-songs-ytdlp.mjs",
     "eject": "react-scripts eject",
     "prepare": "husky install"
   },
