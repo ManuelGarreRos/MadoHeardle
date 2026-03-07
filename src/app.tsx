@@ -168,9 +168,15 @@ function App() {
   }, [currentSolution]);
 
   return (
-    <main>
+    <Styled.Page>
       <Header openInfoPopUp={openInfoPopUp} />
       {isInfoPopUpOpen && <InfoPopUp onClose={closeInfoPopUp} />}
+      <Styled.Hero>
+        <Styled.HeroTitle>DESPEDIDA DE MADO EDITION</Styled.HeroTitle>
+        <Styled.HeroTagline>
+          DO YOU KNOW YOUR SHIT???
+        </Styled.HeroTagline>
+      </Styled.Hero>
       <Styled.Container>
         <Game
           guesses={guesses}
@@ -184,7 +190,7 @@ function App() {
         />
       </Styled.Container>
       {/* <Footer /> */}
-    </main>
+    </Styled.Page>
   );
 }
 

@@ -11,14 +11,7 @@ export function Header({ openInfoPopUp }: Props) {
   return (
     <Styled.Container>
       <Styled.Content>
-        <IoInformationCircleOutline
-          onClick={openInfoPopUp}
-          size={30}
-          width={30}
-          height={30}
-        />
-
-        <Styled.Logo>Heardle Template</Styled.Logo>
+        <Styled.Logo>MADO HEARDLE CHALLENGE - 아이돌 버전</Styled.Logo>
         <a href="#"></a>
       </Styled.Content>
     </Styled.Container>

@@ -1,11 +1,11 @@
 export const theme = {
-  border: "#F1F7ED",
-  border100: "#5C5C5C",
+  border: "#B8C4D9",
+  border100: "#2A3347",
 
-  text: "#FFFFFF",
-  background100: "#002E3D",
+  text: "#F4F7FF",
+  background100: "#111A2C",
 
-  green: "#4DBB60",
-  red: "#FF0000",
-  gray: "#E6E6E6",
+  green: "#00C2A8",
+  red: "#F94168",
+  gray: "#28324A",
 } as const;
