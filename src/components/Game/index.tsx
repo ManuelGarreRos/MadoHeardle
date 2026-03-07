@@ -56,11 +56,11 @@ export function Game({
       <Styled.Buttons>
         <Button onClick={skip}>
           {currentTry === 5
-            ? "Give Up"
-            : `Skip +${playTimes[currentTry] / 1000}s`}
+            ? "Me rindo"
+            : `Avanzar +${playTimes[currentTry] / 1000}s`}
         </Button>
         <Button variant="green" onClick={guess}>
-          Submit
+          Enviar
         </Button>
       </Styled.Buttons>
     </>

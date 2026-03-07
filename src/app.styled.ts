@@ -68,6 +68,7 @@ export const Hero = styled.section`
   background-size: cover;
   background-position: center;
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.32);
+  text-align: center;
 `;
 
 export const HeroTitle = styled.h2`
@@ -77,6 +78,7 @@ export const HeroTitle = styled.h2`
   letter-spacing: 1.8px;
   font-size: clamp(2rem, 4.8vw, 3rem);
   line-height: 1;
+  text-align: center;
 `;
 
 export const HeroTagline = styled.p`
@@ -87,6 +89,7 @@ export const HeroTagline = styled.p`
   text-transform: uppercase;
   letter-spacing: 0.8px;
   opacity: 0.9;
+  text-align: center;
 `;
 
 export const Container = styled.div`

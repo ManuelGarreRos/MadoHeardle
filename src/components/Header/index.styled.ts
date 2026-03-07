@@ -17,31 +17,17 @@ export const Container = styled.header`
 `;
 
 export const Content = styled.div`
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
+  position: relative;
+  display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
 
-  width: min(92%, 780px);
+  width: 100%;
+  max-width: 100%;
+  padding: 10px 16px;
 
   @media (max-width: 768px) {
-    width: 95%;
-  }
-
-  max-width: 780px;
-  padding: 10px 4px;
-
-  svg {
-    color: ${({ theme }) => theme.text};
-  }
-
-  svg:hover {
-    cursor: pointer;
-    opacity: 0.85;
-  }
-
-  a {
-    color: ${({ theme }) => theme.text};
+    padding: 10px 12px;
   }
 `;
 
@@ -49,11 +35,37 @@ export const Logo = styled.h1`
   color: ${({ theme }) => theme.text};
   font-family: "Bebas Neue", sans-serif;
   text-transform: uppercase;
-  width: max-content;
+  width: 100%;
   margin: 0;
-  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-size: clamp(1rem, 3.2vw, 2.4rem);
   letter-spacing: 1.2px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   text-shadow: 0 0 20px rgba(0, 194, 168, 0.25);
   -webkit-touch-callout: none;
   user-select: none;
+`;
+
+export const InfoButton = styled.button`
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: ${({ theme }) => theme.text};
+
+  cursor: pointer;
+
+  &:hover {
+    opacity: 0.85;
+  }
 `;
